@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar - TaskFlow{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2 class="auth-title">Entrar</h2>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label class="form-label">Usuário</label>
+                <input type="text" name="username" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Senha</label>
+                <input type="password" name="password" class="form-input" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+        </form>
+        
+        <p class="text-center text-gray mt-4">
+            Não tem conta? <a href="{{ url_for('auth.register') }}">Crie uma aqui</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

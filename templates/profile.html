@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Perfil - TaskFlow{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <h2 class="tasks-title">Meu Perfil</h2>
+    
+    <div class="profile-grid">
+        <div class="profile-card">
+            <h3>Informações</h3>
+            <p><strong>Usuário:</strong> {{ user['username'] }}</p>
+            <p><strong>Email:</strong> {{ user['email'] or 'Não informado' }}</p>
+            <p><strong>Membro desde:</strong> {{ user['created_at'] }}</p>
+        </div>
+        
+        <div class="profile-card">
+            <h3>Estatísticas</h3>
+            <p><strong>Total de tarefas:</strong> {{ task_count }}</p>
+            <p><strong>Tarefas concluídas:</strong> {{ completed_count }}</p>
+            <p><strong>Taxa de conclusão:</strong> 
+                {% if task_count > 0 %}
+                    {{ (completed_count / task_count * 100) | round }}%
+                {% else %}
+                    0%
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    
+    <div class="text-center">
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-danger">Sair</a>
+    </div>
+</div>
+{% endblock %}

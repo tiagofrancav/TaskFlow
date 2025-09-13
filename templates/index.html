@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="tasks-container">
+    {% if session.get('user_id') %}
+        <div class="tasks-header">
+            <h2 class="tasks-title">Minhas Tarefas</h2>
+            <a href="{{ url_for('add_task') }}" class="btn btn-primary">Nova Tarefa</a>
+        </div>
+
+        {% if tasks %}
+            <div class="tasks-grid">
+                {% for task in tasks %}
+                    <div class="task-card {% if task['completed'] %}completed{% endif %}">
+                        <h3 class="task-title">{{ task['title'] }}</h3>
+                        <p class="task-description">{{ task['description'] or 'Sem descrição' }}</p>
+                        
+                        <div class="task-meta">
+                            <span class="text-sm text-gray">Criado em: {{ task['created_at'] }}</span>
+                            <span class="text-sm text-gray">
+                                {% if task['completed'] %}Concluída{% else %}Pendente{% endif %}
+                            </span>
+                        </div>
+                        
+                        <div class="task-actions">
+                            <a href="{{ url_for('complete_task', id=task['id']) }}" 
+                               class="btn btn-sm {% if task['completed'] %}btn-secondary{% else %}btn-success{% endif %}">
+                                {% if task['completed'] %}Reabrir{% else %}Concluir{% endif %}
+                            </a>
+                            <a href="{{ url_for('edit_task', id=task['id']) }}" class="btn btn-sm btn-primary">Editar</a>
+                            <a href="{{ url_for('delete_task', id=task['id']) }}" 
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Tem certeza que deseja excluir esta tarefa?')">
+                                Excluir
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3 class="empty-title">Nenhuma tarefa encontrada</h3>
+                <p class="empty-text">Comece adicionando sua primeira tarefa</p>
+                <a href="{{ url_for('add_task') }}" class="btn btn-primary">Criar Tarefa</a>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2 class="auth-title">Bem-vindo ao TaskFlow</h2>
+                <p class="text-center text-gray mb-4">Organize suas tarefas de forma simples e eficiente</p>
+                
+                <div class="form-actions">
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-full">Entrar</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-secondary btn-full">Criar Conta</a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
